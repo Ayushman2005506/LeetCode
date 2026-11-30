@@ -1,0 +1,28 @@
+class Cashier {
+public:
+    int n;
+    int discount;
+    int count;
+    vector<int> price;
+    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
+        this->n=n;
+        this->discount=discount;
+        count=0;
+        price.resize(201);
+        for(int i=0;i<products.size();i++){
+            price[products[i]]=prices[i];
+        }
+    }
+    
+    double getBill(vector<int> product, vector<int> amount) {
+        double bill=0;
+        for(int i=0;i<product.size();i++){
+            bill+=price[product[i]]*amount[i];
+        }
+        count++;
+        if(count%n==0){
+            bill=bill*(100-discount)/100;
+        }
+        return bill;
+    }
+};
