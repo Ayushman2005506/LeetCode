@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int minOperations(vector<int>& nums) {
+        int ans=0;
+        unordered_map<int,int>freq;
+        for(int i=0;i<nums.size();i++){
+            freq[nums[i]]++;
+        }   
+        for(auto x:freq){
+            if(x.second==1){
+                return -1;
+            }
+            int c=x.second%3;
+            if(c==0){
+                ans+=(x.second/3);
+            }
+            else{
+                ans+=((x.second/3)+1);
+            }
+        }
+        return ans;
+    }
+};
