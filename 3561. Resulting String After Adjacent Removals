@@ -1,0 +1,24 @@
+class Solution {
+public:
+    string resultingString(string s) {
+        string ans="";
+        stack<char>p;
+        for(char c:s){
+            if(!p.empty() && (c==p.top()+1||c==p.top()-1)){
+                p.pop();
+            }
+            else if(!p.empty() && ((p.top()=='z' && c=='a')||(p.top()=='a' && c=='z'))){
+                p.pop();
+            }
+            else{
+                p.push(c);
+            }
+        }
+        while(!p.empty()){
+            ans+=p.top();
+            p.pop();
+        }
+        reverse(ans.begin(),ans.end());
+        return ans;
+    }
+};
