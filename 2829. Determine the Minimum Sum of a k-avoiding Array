@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int minimumSum(int n, int k) {
+        int ans=0;
+        set<int>s;
+        int a=1;
+        while(s.size()<n){
+            if(s.find(k-a)==s.end()){
+                s.insert(a);
+                ans+=a;
+                a++;
+            }
+            else{
+                a++;
+            }
+        }
+        return ans;
+    }
+};
