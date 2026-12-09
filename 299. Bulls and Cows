@@ -1,0 +1,32 @@
+class Solution {
+public:
+    string getHint(string secret, string guess) {
+        vector<int>indices;
+        int bull=0;
+        for(int i=0;i<secret.length();i++){
+            if(secret[i]==guess[i]){
+                indices.push_back(i);
+                bull++;
+            }
+        }
+        int cow=0;
+        vector<int>used;
+        for(int i=0;i<secret.length();i++){
+            if(find(indices.begin(),indices.end(),i)==indices.end()){
+                for(int j=0;j<secret.length();j++){
+                    if(secret[j]==guess[i] && find(indices.begin(),indices.end(),j)==indices.end() && find(used.begin(),used.end(),j)==used.end()){
+                        cow++;
+                        used.push_back(j);
+                        break;
+                    }
+                }
+            }
+        }
+        string ans="";
+        ans+=to_string(bull);
+        ans+='A';
+        ans+=to_string(cow);
+        ans+='B';
+        return ans;
+    }
+};
