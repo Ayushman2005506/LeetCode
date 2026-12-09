@@ -1,0 +1,30 @@
+class Solution {
+public:
+    vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {
+        unordered_map<int,int>freq;
+        vector<int>ans;
+        for(int i=0;i<arr1.size();i++){
+            freq[arr1[i]]++;
+        }
+        for(int i=0;i<arr2.size();i++){
+            while(freq[arr2[i]]>0){
+                ans.push_back(arr2[i]);
+                freq[arr2[i]]--;
+            }
+        }
+        vector<int>temp;
+        for(auto x:freq){
+            if(x.second>0){
+                while(x.second>0){
+                    temp.push_back(x.first);
+                    x.second--;
+                }
+            }
+        }
+        sort(temp.begin(),temp.end());
+        for(int i=0;i<temp.size();i++){
+            ans.push_back(temp[i]);
+        }
+        return ans;
+    }
+};
