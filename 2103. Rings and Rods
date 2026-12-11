@@ -1,0 +1,16 @@
+class Solution {
+public:
+    int countPoints(string rings) {
+        unordered_map<char,set<char>>a;
+        for(int i=0;i<rings.size()-1;i=i+2){
+            a[rings[i+1]].insert(rings[i]);
+        }
+        int count=0;
+        for(auto x:a){
+            if(x.second.size()==3){
+                count++;
+            }
+        }
+        return count;
+    }
+};
