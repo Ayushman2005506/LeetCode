@@ -1,0 +1,35 @@
+class Solution {
+public:
+    int minimumAddedInteger(vector<int>& nums1, vector<int>& nums2) {
+        int ans=INT_MAX;
+        sort(nums1.begin(),nums1.end());
+        sort(nums2.begin(),nums2.end());
+        for(int i=0;i<nums1.size();i++){
+            for(int j=i+1;j<nums1.size();j++){
+                int k=0;
+                int x=0;
+                bool first=true;
+                bool valid=true;
+                for(int l=0;l<nums1.size();l++){
+                    if(l==i || l==j){
+                        continue;
+                    }
+                    int diff=nums2[k]-nums1[l];
+                    if(first){
+                        x=diff;
+                        first=false;
+                    }
+                    else if(diff!=x){
+                        valid=false;
+                        break;
+                    }
+                    k++;
+                }
+                if(valid) {
+                    ans=min(ans,x);
+                }
+            }
+        }
+        return ans;
+    }
+};
