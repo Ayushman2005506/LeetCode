@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int secondHighest(string s) {
+        set<int>a;
+        for(int i=0;i<s.length();i++){
+            if(s[i]>='0' && s[i]<='9'){
+                a.insert(s[i]-'0');
+            }
+        }
+        if(a.size()<2){
+            return -1;
+        }
+        vector<int>ans;
+        for(auto x:a){
+            ans.push_back(x);
+        }
+        return ans[ans.size()-2];
+    }
+};
